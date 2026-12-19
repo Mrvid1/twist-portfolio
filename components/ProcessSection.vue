@@ -5,18 +5,17 @@
       <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
         <div class="lg:col-span-4">
           <div class="lg:sticky lg:top-28">
-            <p class="label-line mb-6 reveal">Как мы работаем</p>
+            <p class="label-line mb-6 reveal">{{ t('process.eyebrow') }}</p>
             <h2 class="reveal font-display text-[clamp(2.8rem,6vw,5.5rem)] leading-[0.9] tracking-tightest text-bone mb-8">
-              ПРОЦЕСС
+              {{ t('process.title1') }}
               <br />
-              <span class="text-twist-red">БЕЗ ХАОСА</span>
+              <span class="text-twist-red">{{ t('process.title2') }}</span>
             </h2>
             <p class="reveal text-mist leading-relaxed max-w-sm mb-10">
-              Прозрачные этапы, понятная коммуникация и результат,
-              который можно измерить. Вы всегда знаете, что происходит с проектом.
+              {{ t('process.lead') }}
             </p>
             <a href="#contact" class="reveal btn-outline">
-              Начать с брифа
+              {{ t('process.cta') }}
             </a>
           </div>
         </div>
@@ -25,7 +24,7 @@
           <div class="space-y-0">
             <div
               v-for="(step, index) in steps"
-              :key="step.title"
+              :key="index"
               class="reveal group grid sm:grid-cols-[100px_1fr] gap-6 sm:gap-8 py-10 border-t border-bone/10 last:border-b"
             >
               <div class="flex sm:flex-col items-start gap-4 sm:gap-2">
@@ -51,22 +50,6 @@
 </template>
 
 <script setup lang="ts">
-const steps = [
-  {
-    title: 'Погружаемся в задачу',
-    description: 'Изучаем ваш бизнес, цели и аудиторию. Задаём правильные вопросы, чтобы предложить решение, а не просто «сделать сайт».'
-  },
-  {
-    title: 'Проектируем решение',
-    description: 'Продумываем структуру, логику и интерфейс. Согласовываем план, сроки и приоритеты до начала разработки.'
-  },
-  {
-    title: 'Разрабатываем и тестируем',
-    description: 'Собираем продукт, подключаем интеграции и тщательно проверяем. Показываем прогресс на каждом этапе.'
-  },
-  {
-    title: 'Запускаем и поддерживаем',
-    description: 'Помогаем с запуском, обучаем команду и остаёмся на связи. Продукт должен работать и приносить пользу после релиза.'
-  }
-]
+const { t } = useI18n()
+const steps = computed(() => t('process.steps') as any[])
 </script>

@@ -7,16 +7,16 @@
     <div class="max-w-[1600px] mx-auto relative">
       <div class="grid lg:grid-cols-12 gap-12 lg:gap-10">
         <div class="lg:col-span-5">
-          <p class="label-line mb-6 reveal">Контакты</p>
-          <h2 class="reveal font-display text-[clamp(2.8rem,6.5vw,6rem)] leading-[0.9] tracking-tightest text-bone mb-8">
-            ДАВАЙТЕ
+          <p class="label-line mb-6 reveal">{{ t('contact.eyebrow') }}</p>
+          <h2 class="reveal font-display text-[clamp(2.6rem,6vw,5.8rem)] leading-[0.92] tracking-tightest text-bone mb-8 break-words">
+            {{ t('contact.title1') }}
             <br />
-            <span class="text-twist-red">СОЗДАДИМ</span>
+            <span class="text-twist-red">{{ t('contact.title2') }}</span>
             <br />
-            ЧТО-ТО СИЛЬНОЕ
+            {{ t('contact.title3') }}
           </h2>
           <p class="reveal text-mist text-base lg:text-lg leading-relaxed max-w-md mb-10">
-            Расскажите о задаче — предложим решение, оценим сроки и подскажем лучший формат работы.
+            {{ t('contact.lead') }}
           </p>
 
           <div class="reveal space-y-6">
@@ -27,8 +27,8 @@
                 </svg>
               </span>
               <div>
-                <p class="text-xs tracking-[0.18em] uppercase text-bone/50 mb-1">Почта</p>
-                <p class="text-bone group-hover:text-twist-red transition-colors">hello@twist.agency</p>
+                <p class="text-xs tracking-[0.18em] uppercase text-bone/50 mb-1">{{ t('contact.mailLabel') }}</p>
+                <p class="text-bone group-hover:text-twist-red transition-colors break-all">hello@twist.agency</p>
               </div>
             </a>
 
@@ -39,7 +39,7 @@
                 </svg>
               </span>
               <div>
-                <p class="text-xs tracking-[0.18em] uppercase text-bone/50 mb-1">Telegram</p>
+                <p class="text-xs tracking-[0.18em] uppercase text-bone/50 mb-1">{{ t('contact.tgLabel') }}</p>
                 <p class="text-bone group-hover:text-twist-red transition-colors">@twist_agency</p>
               </div>
             </a>
@@ -51,8 +51,8 @@
                 </svg>
               </span>
               <div>
-                <p class="text-xs tracking-[0.18em] uppercase text-bone/50 mb-1">Время ответа</p>
-                <p class="text-bone">Обычно в течение 2–4 часов</p>
+                <p class="text-xs tracking-[0.18em] uppercase text-bone/50 mb-1">{{ t('contact.timeLabel') }}</p>
+                <p class="text-bone">{{ t('contact.timeValue') }}</p>
               </div>
             </div>
           </div>
@@ -62,33 +62,33 @@
           <div class="reveal bg-carbon/70 border border-bone/10 p-6 sm:p-8 lg:p-10 backdrop-blur-sm">
             <form @submit.prevent="handleSubmit" class="space-y-6">
               <div class="grid sm:grid-cols-2 gap-6">
-                <label class="block">
-                  <span class="block text-xs tracking-[0.18em] uppercase text-mist mb-3">Имя</span>
+                <label class="block min-w-0">
+                  <span class="block text-xs tracking-[0.18em] uppercase text-mist mb-3">{{ t('contact.nameLabel') }}</span>
                   <input
                     v-model="form.name"
                     type="text"
                     name="name"
                     required
                     autocomplete="name"
-                    placeholder="Как к вам обращаться"
+                    :placeholder="t('contact.namePlaceholder')"
                     class="field"
                   />
                 </label>
-                <label class="block">
-                  <span class="block text-xs tracking-[0.18em] uppercase text-mist mb-3">Контакт</span>
+                <label class="block min-w-0">
+                  <span class="block text-xs tracking-[0.18em] uppercase text-mist mb-3">{{ t('contact.contactLabel') }}</span>
                   <input
                     v-model="form.contact"
                     type="text"
                     name="contact"
                     required
-                    placeholder="Telegram, телефон или email"
+                    :placeholder="t('contact.contactPlaceholder')"
                     class="field"
                   />
                 </label>
               </div>
 
-              <label class="block">
-                <span class="block text-xs tracking-[0.18em] uppercase text-mist mb-3">Что нужно сделать</span>
+              <div class="block">
+                <span class="block text-xs tracking-[0.18em] uppercase text-mist mb-3">{{ t('contact.serviceLabel') }}</span>
                 <div class="flex flex-wrap gap-2">
                   <button
                     v-for="option in serviceOptions"
@@ -103,26 +103,26 @@
                     {{ option }}
                   </button>
                 </div>
-              </label>
+              </div>
 
               <label class="block">
-                <span class="block text-xs tracking-[0.18em] uppercase text-mist mb-3">О проекте</span>
+                <span class="block text-xs tracking-[0.18em] uppercase text-mist mb-3">{{ t('contact.messageLabel') }}</span>
                 <textarea
                   v-model="form.message"
                   name="message"
                   rows="5"
                   required
-                  placeholder="Коротко опишите задачу, цели и сроки"
+                  :placeholder="t('contact.messagePlaceholder')"
                   class="field resize-none"
                 ></textarea>
               </label>
 
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pt-2">
                 <p class="text-xs text-mist/70 leading-relaxed max-w-xs">
-                  Нажимая кнопку, вы соглашаетесь на обработку данных для связи по проекту.
+                  {{ t('contact.consent') }}
                 </p>
                 <button type="submit" class="btn-primary self-start sm:self-auto">
-                  <span>{{ submitted ? 'Заявка готова' : 'Отправить заявку' }}</span>
+                  <span>{{ submitted ? t('contact.sent') : t('contact.send') }}</span>
                   <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
@@ -130,7 +130,7 @@
               </div>
 
               <p v-if="submitted" class="text-sm text-bone/80 bg-bone/5 border border-bone/10 p-4">
-                Спасибо! Мы подготовили черновик письма в вашем почтовом клиенте. Если он не открылся, напишите нам в Telegram.
+                {{ t('contact.sentNote') }}
               </p>
             </form>
           </div>
@@ -141,7 +141,8 @@
 </template>
 
 <script setup lang="ts">
-const serviceOptions = ['Сайт', 'Телеграм-бот', 'CRM', 'Автоматизация', 'Другое']
+const { t, locale } = useI18n()
+const serviceOptions = computed(() => t('contact.serviceOptions') as string[])
 
 const form = reactive({
   name: '',
@@ -159,9 +160,9 @@ const toggleService = (option: string) => {
 }
 
 const handleSubmit = () => {
-  const subject = encodeURIComponent(`Заявка с сайта Twist — ${form.name}`)
+  const subject = encodeURIComponent(`Twist — ${form.name}`)
   const body = encodeURIComponent(
-    `Имя: ${form.name}\nКонтакт: ${form.contact}\nУслуги: ${form.services.join(', ') || 'Не выбрано'}\n\nО проекте:\n${form.message}`
+    `Name: ${form.name}\nContact: ${form.contact}\nServices: ${form.services.join(', ') || '-'}\nLang: ${locale.value}\n\nMessage:\n${form.message}`
   )
   submitted.value = true
   window.location.href = `mailto:hello@twist.agency?subject=${subject}&body=${body}`
@@ -171,6 +172,7 @@ const handleSubmit = () => {
 <style scoped>
 .field {
   @apply w-full bg-ink/60 border border-bone/10 px-4 py-4 text-bone placeholder:text-bone/25 outline-none transition-all duration-300;
+  min-width: 0;
 }
 .field:focus {
   @apply border-twist-red/70;

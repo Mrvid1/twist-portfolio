@@ -16,14 +16,8 @@
 </template>
 
 <script setup lang="ts">
-const items = [
-  'ВЕБ-РАЗРАБОТКА',
-  'ТЕЛЕГРАМ-БОТЫ',
-  'CRM-СИСТЕМЫ',
-  'АВТОМАТИЗАЦИЯ',
-  'UX/UI ДИЗАЙН',
-  'ПОДДЕРЖКА'
-]
+const { t } = useI18n()
+const items = computed(() => t('marquee') as string[])
 </script>
 
 <style scoped>
